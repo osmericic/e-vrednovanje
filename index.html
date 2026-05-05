@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>e-Vrednovanje</title>
+  <link rel="preconnect" href="https://rsms.me/" />
+  <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="login-shell" id="loginView">
+    <section class="login-card glass">
+      <div class="app-logo-row">
+        <div class="app-logo brand-mark"><svg viewBox="0 0 64 64" class="logo-svg" aria-hidden="true"><rect x="16" y="12" width="32" height="40" rx="6" fill="none" stroke="currentColor" stroke-width="4"/><rect x="24" y="8" width="16" height="8" rx="3" fill="none" stroke="currentColor" stroke-width="4"/><path d="M23 24l4 4 7-8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 35l4 4 7-8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 46l4 4 7-8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 43l6 6 12-14" fill="none" stroke="#22c55e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div>
+          <h1>e-Vrednovanje</h1>
+          <p class="muted">Sustav za testove, vrednovanje i praćenje učenika</p>
+        </div>
+      </div>
+      <div class="hero-pill">Strukovni moduli · SIU · bilješke i praćenje učenika</div>
+      <form id="loginForm" class="stack">
+        <label>
+          Korisničko ime
+          <input type="text" id="username" placeholder="admin" required />
+        </label>
+        <label>
+          Lozinka
+          <input type="password" id="password" placeholder="admin123" required />
+        </label>
+        <button type="submit">Prijava</button>
+        <p class="muted tiny">Demo pristup: <strong>admin</strong> / <strong>admin123</strong></p>
+        <p id="loginError" class="error"></p>
+      </form>
+    </section>
+  </div>
+
+  <div id="appView" class="app hidden">
+    <aside class="sidebar">
+      <div>
+        <div class="brand-panel">
+          <div class="app-logo small brand-mark"><svg viewBox="0 0 64 64" class="logo-svg" aria-hidden="true"><rect x="16" y="12" width="32" height="40" rx="6" fill="none" stroke="currentColor" stroke-width="4"/><rect x="24" y="8" width="16" height="8" rx="3" fill="none" stroke="currentColor" stroke-width="4"/><path d="M23 24l4 4 7-8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 35l4 4 7-8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 46l4 4 7-8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 43l6 6 12-14" fill="none" stroke="#22c55e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div>
+            <strong>e-Vrednovanje</strong>
+            <p class="muted tiny" id="qualificationBadge">Tehničar za računalstvo (041625)</p>
+          </div>
+        </div>
+
+        <label class="qualification-picker">Kurikul<select id="qualificationSelect"></select></label><nav class="nav-stack">
+          <button class="nav-btn active" data-tab="dashboardTab">Pregled</button>
+          <button class="nav-btn" data-tab="curriculumTab">Kurikul</button>
+          <button class="nav-btn" data-tab="questionsTab">Baza pitanja</button>
+          <button class="nav-btn" data-tab="generatorTab">Generator</button>
+          <button class="nav-btn" data-tab="templatesTab">Predlošci</button>
+          <button class="nav-btn" data-tab="notesTab">Bilješke</button>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom glass">
+        <p class="tiny muted">Moduli i SIU-i mijenjaju se prema odabranom kurikulu. Moduli su grupirani po razredima 1-4.</p>
+        <button id="loadDemoBtn" class="ghost full">Ubaci demo pitanja</button>
+        <button id="exportDataBtn" class="ghost full">Izvezi podatke (JSON)</button>
+        <button id="importDataBtn" class="ghost full">Uvezi podatke</button>
+        <input type="file" id="importDataFile" accept="application/json,.json" hidden />
+        <button id="logoutBtn" class="ghost full">Odjava</button>
+      </div>
+    </aside>
+
+    <main class="main-shell">
+      <header class="topbar glass">
+        <div>
+          <h1>e-Vrednovanje</h1>
+          <p class="muted">Sustav za testove, vrednovanje i praćenje učenika</p>
+        </div>
+        <div class="toolbar">
+          <button id="clearBtn" class="danger-outline">Obriši podatke</button>
+        </div>
+      </header>
+
+      <section id="dashboardTab" class="tab-panel active-panel">
+        <div class="hero-card glass">
+          <div>
+            <div class="eyebrow">KVALIFIKACIJA</div>
+            <h2>Tehničar za računalstvo / tehničarka za računalstvo</h2>
+            <p class="muted">Fokus aplikacije je na strukovnim modulima, skupovima ishoda učenja i generiranju više verzija pisanih provjera iz odabranih cjelina.</p>
+          </div>
+          <div class="hero-badges">
+            <span class="tag">041625</span>
+            <span class="tag">modularna nastava</span>
+            <span class="tag">pisane provjere</span>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <article class="metric glass"><span>Ukupno pitanja</span><strong id="metricQuestions">0</strong></article>
+          <article class="metric glass"><span>Moduli u bazi</span><strong id="metricModules">0</strong></article>
+          <article class="metric glass"><span>SIU pokriveno</span><strong id="metricSiu">0</strong></article>
+          <article class="metric glass"><span>Predlošci</span><strong id="metricTemplates">0</strong></article>
+        </div>
+
+        <div class="grid two-one">
+          <section class="panel glass">
+            <div class="section-head">
+              <div>
+                <h3>Pokrivenost po modulima</h3>
+                <p class="muted">Brzi pregled koliko pitanja imaš po modulu i SIU-u</p>
+              </div>
+            </div>
+            <div id="coverageBox" class="stack"></div>
+          </section>
+
+          <section class="panel glass">
+            <div class="section-head">
+              <div>
+                <h3>Zadnje generiranje</h3>
+                <p class="muted">Sažetak posljednje provjere</p>
+              </div>
+            </div>
+            <div id="lastRunBox" class="empty-box">Još nije generirana nijedna provjera.</div>
+          </section>
+        </div>
+      </section>
+
+      <section id="curriculumTab" class="tab-panel">
+        <section class="panel glass">
+          <div class="section-head">
+            <div>
+              <h2>Mapa kurikula</h2>
+              <p class="muted">Najprije odaberi razred, a zatim pregledaj module i SIU-e za taj razred.</p>
+            </div>
+          </div>
+          <div class="curriculum-toolbar">
+            <label class="curriculum-filter">
+              Razred
+              <select id="curriculumGradeFilter">
+                <option value="1">1. razred</option>
+                <option value="2">2. razred</option>
+                <option value="3">3. razred</option>
+                <option value="4">4. razred</option>
+              </select>
+            </label>
+          </div>
+          <div id="curriculumGrid" class="curriculum-grid"></div>
+        </section>
+      </section>
+
+      <section id="questionsTab" class="tab-panel">
+        <div class="grid two-one">
+          <section class="panel glass">
+            <div class="section-head">
+              <div>
+                <h2>Unos pitanja</h2>
+                <p class="muted">Svako pitanje se veže uz modul, SIU i ishod učenja</p>
+              </div>
+            </div>
+
+            <form id="questionForm" class="stack">
+              <div class="grid two-col compact">
+                <label>
+                  Modul
+                  <select id="questionModule" required></select>
+                </label>
+                <label>
+                  Skup ishoda učenja (SIU)
+                  <select id="questionSiu" required></select>
+                </label>
+              </div>
+
+              <div class="grid two-col compact">
+                <label>
+                  Ciklus
+                  <input type="text" id="questionCycle" readonly />
+                </label>
+                <label>
+                  Ishod učenja / oznaka
+                  <input type="text" id="questionOutcome" placeholder="Npr. Objasniti ulogu IP adrese u mreži" required />
+                </label>
+              </div>
+
+              <div class="grid three-col compact">
+                <label>
+                  Razred
+                  <select id="questionGrade">
+                    <option value="1">1. razred</option>
+                    <option value="2">2. razred</option>
+                    <option value="3">3. razred</option>
+                    <option value="4">4. razred</option>
+                  </select>
+                </label>
+                <label>
+                  Vrsta pitanja
+                  <select id="questionType">
+                    <option value="multiple_choice">Višestruki izbor</option>
+                    <option value="true_false">Točno / Netočno</option>
+                    <option value="short_answer">Kratki odgovor</option>
+                    <option value="numeric">Brojčani odgovor</option>
+                    <option value="essay">Otvoreni odgovor</option>
+                  </select>
+                </label>
+                <label>
+                  Težina
+                  <select id="questionDifficulty">
+                    <option value="lako">Lako</option>
+                    <option value="srednje">Srednje</option>
+                    <option value="tesko">Teško</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="grid two-col compact">
+                <label>
+                  Bodovi
+                  <input type="number" id="questionPoints" min="1" value="1" required />
+                </label>
+                <label class="checkline top-gap">
+                  <input type="checkbox" id="questionActive" checked />
+                  <span>Aktivno za generiranje</span>
+                </label>
+              </div>
+
+              <label>
+                Tekst pitanja
+                <textarea id="questionText" rows="4" placeholder="Upiši pitanje" required></textarea>
+              </label>
+
+              <div id="typeSpecificFields"></div>
+
+              <button type="submit">Spremi pitanje</button>
+            </form>
+          </section>
+
+          <section class="panel glass">
+            <div class="section-head">
+              <div>
+                <h2>Baza pitanja</h2>
+                <p class="muted">Filtriranje po modulu, SIU-u i vrsti</p>
+              </div>
+            </div>
+
+            <div class="grid compact">
+              <label>
+                Modul
+                <select id="bankModuleFilter"></select>
+              </label>
+              <label>
+                SIU
+                <select id="bankSiuFilter"></select>
+              </label>
+              <label>
+                Vrsta
+                <select id="bankTypeFilter">
+                  <option value="">Sve vrste</option>
+                  <option value="multiple_choice">Višestruki izbor</option>
+                  <option value="true_false">Točno / Netočno</option>
+                  <option value="short_answer">Kratki odgovor</option>
+                  <option value="numeric">Brojčani odgovor</option>
+                  <option value="essay">Otvoreni odgovor</option>
+                </select>
+              </label>
+            </div>
+
+            <div id="questionList" class="question-list"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="generatorTab" class="tab-panel">
+        <div class="grid two-one">
+          <section class="panel glass">
+            <div class="section-head">
+              <div>
+                <h2>Generator modularne provjere</h2>
+                <p class="muted">Odaberi module i SIU-e, a sustav će rasporediti pitanja po odabranim cjelinama</p>
+              </div>
+            </div>
+
+            <div class="grid two-col compact">
+              <label>
+                Naziv provjere
+                <input type="text" id="examTitle" value="Provjera znanja" />
+              </label>
+              <label>
+                Razred / odjeljenje
+                <input type="text" id="examClass" placeholder="Npr. 2.a" />
+              </label>
+            </div>
+
+            <div class="grid three-col compact">
+              <label>
+                Broj pitanja
+                <input type="number" id="examCount" min="1" value="8" />
+              </label>
+              <label>
+                Broj verzija
+                <input type="number" id="versionCount" min="1" value="4" />
+              </label>
+              <label>
+                Težina
+                <select id="generatorDifficulty">
+                  <option value="">Sve</option>
+                  <option value="lako">Lako</option>
+                  <option value="srednje">Srednje</option>
+                  <option value="tesko">Teško</option>
+                </select>
+              </label>
+            </div>
+
+            <label>
+              Modul
+              <select id="generatorModule"></select>
+            </label>
+
+            <div class="grid two-col compact">
+              <div>
+                <div class="selector-head">SIU</div>
+                <div id="siuSelector" class="selector-box"></div>
+              </div>
+              <div>
+                <div class="selector-head">Vrste pitanja</div>
+                <div id="typeSelector" class="selector-box"></div>
+              </div>
+            </div>
+
+            <div class="grid two-col compact">
+              <label class="checkline">
+                <input type="checkbox" id="onlyActiveToggle" checked />
+                <span>Samo aktivna pitanja</span>
+              </label>
+              <label class="checkline">
+                <input type="checkbox" id="shuffleOptionsToggle" checked />
+                <span>Promiješaj ponuđene odgovore</span>
+              </label>
+            </div>
+
+            <label class="checkline">
+              <input type="checkbox" id="balancedCoverageToggle" checked />
+              <span>Pokušaj ravnomjerno pokriti odabrane SIU-e</span>
+            </label>
+
+            <div id="generatorSummary" class="summary-box"></div>
+
+            <div class="toolbar wrap">
+              <button id="generateBtn">Generiraj verzije</button>
+              <button id="saveTemplateBtn" class="ghost">Spremi predložak</button>
+              <button id="printBtn" class="ghost">PDF / ispis</button>
+              <button id="toggleKeyBtn" class="ghost">Prikaži ključ</button>
+            </div>
+          </section>
+
+          <section class="panel glass">
+            <div class="section-head">
+              <div>
+                <h2>Pregled verzija</h2>
+                <p class="muted">Svaka verzija dobiva drugačiji raspored pitanja i odgovora</p>
+              </div>
+            </div>
+            <div id="examOutput" class="empty-box">Još nije generirana nijedna provjera.</div>
+          </section>
+        </div>
+      </section>
+
+      <section id="templatesTab" class="tab-panel">
+        <section class="panel glass">
+          <div class="section-head">
+            <div>
+              <h2>Spremljeni predlošci</h2>
+              <p class="muted">Spremi test po modulu i ponovno ga koristi tijekom godine</p>
+            </div>
+          </div>
+          <div id="templateList" class="template-list"></div>
+        </section>
+      </section>
+
+      <section id="notesTab" class="tab-panel">
+        <div class="notes-layout">
+          
+
+          <div class="notes-main-col">
+            <section class="panel glass">
+              <div class="section-head">
+                <div>
+                  <h2>Pisane bilješke</h2>
+                  <p class="muted">Generiraj bilješke uz ocjenu ili prati napredak učenika tijekom nastavne godine.</p>
+                </div>
+                <div class="toolbar wrap">
+                  <button id="copyGradeNoteBtn" class="ghost">Kopiraj bilješku</button>
+                  <button id="copyTrackingNoteBtn" class="ghost">Kopiraj praćenje</button>
+                </div>
+              </div>
+
+              <div class="note-mode-switch">
+                <button class="mode-btn active" data-mode="grade">Bilješka uz ocjenu</button>
+                <button class="mode-btn" data-mode="tracking">Praćenje učenika</button>
+              </div>
+
+              <div id="gradeModePanel" class="note-mode-panel active-mode">
+                <div class="notes-content-grid">
+                  <div>
+                    <div class="grid two-col compact">
+                      <label>
+                        Vrsta vrednovanja
+                        <select id="noteAssessmentType">
+                          <option value="1. pisana provjera znanja">1. pisana provjera znanja</option>
+                          <option value="kratka provjera">Kratka provjera</option>
+                          <option value="praktična vježba">Praktična vježba</option>
+                          <option value="usmeno odgovaranje">Usmeno odgovaranje</option>
+                          <option value="projektni zadatak">Projektni zadatak</option>
+                        </select>
+                      </label>
+                      <label>
+                        Izvor podataka
+                        <select id="noteVersionSelect"></select>
+                      </label>
+                    </div>
+
+                    <div class="grid two-col compact">
+                      <label>
+                        Teme / sadržaji
+                        <textarea id="noteTopics" rows="3" placeholder="Teme koje su vrednovane"></textarea>
+                      </label>
+                      <label>
+                        Što je vrednovano
+                        <textarea id="noteWhatAssessed" rows="3" placeholder="Npr. razumijevanje pojmova, primjena na zadatke, točnost postupka"></textarea>
+                      </label>
+                    </div>
+
+                    <div class="grid four-cols compact">
+                      <label>
+                        Ostvareni bodovi
+                        <input type="number" id="notePointsEarned" min="0" value="0" />
+                      </label>
+                      <label>
+                        Maks. bodovi
+                        <input type="number" id="notePointsMax" min="1" value="20" />
+                      </label>
+                      <label>
+                        Predložena ocjena
+                        <select id="noteGrade">
+                          <option value="">Auto</option>
+                          <option value="1">1</option>
+                          <option value="2">2</option>
+                          <option value="3">3</option>
+                          <option value="4">4</option>
+                          <option value="5">5</option>
+                        </select>
+                      </label>
+                      <label>
+                        Stil bilješke
+                        <select id="noteStyle">
+                          <option value="detaljno">Detaljno (pedagoški)</option>
+                          <option value="kratko">Kratko (e-Dnevnik stil)</option>
+                        </select>
+                      </label>
+                    </div>
+
+                    <div class="grid two-col compact">
+                      <label>
+                        Jače strane / uspješno pokazano
+                        <textarea id="noteStrengths" rows="3" placeholder="Što je učenik pokazao dobro"></textarea>
+                      </label>
+                      <label>
+                        Što treba poboljšati
+                        <textarea id="noteImprove" rows="3" placeholder="Što treba usvojiti za bolji rezultat"></textarea>
+                      </label>
+                    </div>
+
+                    <label>
+                      Preporuka za daljnje učenje
+                      <textarea id="noteRecommendation" rows="3" placeholder="Konkretna preporuka: što ponoviti, uvježbati, kojim redom"></textarea>
+                    </label>
+
+                    <div class="toolbar wrap top-gap-sm">
+                      <button id="generateGradeNoteBtn">Generiraj bilješku</button>
+                      <button id="saveGradeNoteBtn" class="ghost">Spremi bilješku</button>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="preview-panel">
+                      <div class="preview-title">Generirana bilješka</div>
+                      <div id="gradeNoteOutput" class="note-output empty-box" data-plain-text="">Bilješka će se pojaviti ovdje.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="trackingModePanel" class="note-mode-panel hidden-mode">
+                <div class="notes-content-grid">
+                  <div>
+                    <div class="grid three-col compact">
+                      <label>
+                        Aktivnost na nastavi
+                        <select id="trackingActivity">
+                          <option value="niska">Niska</option>
+                          <option value="promjenjiva">Promjenjiva</option>
+                          <option value="dobra" selected>Dobra</option>
+                          <option value="vrlo dobra">Vrlo dobra</option>
+                        </select>
+                      </label>
+                      <label>
+                        Samostalnost
+                        <select id="trackingIndependence">
+                          <option value="uz čestu podršku">Uz čestu podršku</option>
+                          <option value="uz povremenu podršku" selected>Uz povremenu podršku</option>
+                          <option value="samostalno">Samostalno</option>
+                          <option value="vrlo samostalno">Vrlo samostalno</option>
+                        </select>
+                      </label>
+                      <label>
+                        Izvršavanje obveza
+                        <select id="trackingConsistency">
+                          <option value="neredovito">Neredovito</option>
+                          <option value="djelomično redovito">Djelomično redovito</option>
+                          <option value="uglavnom redovito" selected>Uglavnom redovito</option>
+                          <option value="redovito">Redovito</option>
+                        </select>
+                      </label>
+                    </div>
+
+                    <div class="grid two-col compact">
+                      <label>
+                        Uočeni napredak
+                        <textarea id="trackingProgress" rows="3" placeholder="Npr. vidljiv napredak u subnetiranju i primjeni naredbi"></textarea>
+                      </label>
+                      <label>
+                        Područje koje traži podršku
+                        <textarea id="trackingSupportNeed" rows="3" placeholder="Npr. samostalno rješavanje složenijih zadataka"></textarea>
+                      </label>
+                    </div>
+
+                    <label>
+                      Strategije za napredovanje
+                      <textarea id="trackingRecommendation" rows="3" placeholder="Npr. ponoviti gradivo, redovitije pratiti bilješke, riješiti dodatne zadatke"></textarea>
+                    </label>
+
+                    <label>
+                      Stil bilješke
+                      <select id="trackingStyle">
+                        <option value="detaljno">Detaljno (pedagoški)</option>
+                        <option value="kratko">Kratko (e-Dnevnik stil)</option>
+                      </select>
+                    </label>
+
+                    <div class="toolbar wrap top-gap-sm">
+                      <button id="generateTrackingNoteBtn">Generiraj bilješku praćenja</button>
+                      <button id="saveTrackingNoteBtn" class="ghost">Spremi praćenje</button>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="preview-panel">
+                      <div class="preview-title">Bilješka o praćenju</div>
+                      <div id="trackingNoteOutput" class="note-output empty-box" data-plain-text="">Bilješka praćenja će se pojaviti ovdje.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="notes-side-col">
+            <section class="panel glass">
+              <div class="section-head compact-head">
+                <div>
+                  <h2>Spremljene bilješke</h2>
+                  <p class="muted">Brzo kopiranje i ponovna uporaba.</p>
+                </div>
+              </div>
+              <h3>Bilješke uz ocjenu</h3>
+              <div id="savedGradeNotesList" class="note-list"></div>
+              <h3 class="top-gap-lg">Praćenje učenika</h3>
+              <div id="savedTrackingNotesList" class="note-list"></div>
+            </section>
+          </aside>
+        </div>
+      </section></section>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
