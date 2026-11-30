@@ -6,7 +6,7 @@ const TRACKING_KEY = 'ishodnik-tracking-notes-v5';
 
 const PROGRAMS = {
   "racunarstvo": {
-    "label": "Tehničar za računalstvo",
+    "label": "Tehničar za računarstvo",
     "code": "041625",
     "modules": [
       {
@@ -175,7 +175,7 @@ const PROGRAMS = {
         "name": "Uvod u računalne mreže",
         "cycle": "5",
         "csvet": 5,
-        "suggestedGrade": "3",
+        "suggestedGrade": "2",
         "siu": [
           "Računalne mreže, protokoli i mrežno adresiranje",
           "Konfiguracija mrežnih uređaja i virtualnih lokalnih mreža (VLAN-ova)",
@@ -187,7 +187,7 @@ const PROGRAMS = {
         "name": "Mikroprojekt iz računarstva",
         "cycle": "5",
         "csvet": 4,
-        "suggestedGrade": "3",
+        "suggestedGrade": "2",
         "siu": [
           "Mikroprojekt iz računarstva"
         ]
@@ -197,7 +197,7 @@ const PROGRAMS = {
         "name": "Osnove mehanike fluida",
         "cycle": "5",
         "csvet": 1,
-        "suggestedGrade": "2",
+        "suggestedGrade": "3",
         "siu": [
           "Mehanika fluida"
         ]
@@ -218,43 +218,12 @@ const PROGRAMS = {
         "name": "Čovjek i zdravlje",
         "cycle": "5",
         "csvet": 4,
-        "suggestedGrade": "4",
+        "suggestedGrade": "3",
         "siu": [
           "Održavanje homeostaze čovjeka",
           "Narušavanje homeostaze čovjeka",
           "Životni ciklus čovjeka",
           "Spolno zdravlje"
-        ]
-      },
-      {
-        "id": "osnove-optike-rac",
-        "name": "Osnove optike",
-        "cycle": "5",
-        "csvet": 2,
-        "suggestedGrade": "4",
-        "siu": [
-          "Geometrijska optika",
-          "Valna optika"
-        ]
-      },
-      {
-        "id": "mjerljiva-svojstva-zvuka-i-svjetlosti-rac",
-        "name": "Mjerljiva svojstva zvuka i svjetlosti",
-        "cycle": "5",
-        "csvet": 1,
-        "suggestedGrade": "4",
-        "siu": [
-          "Mjerljiva svojstva zvuka i svjetlosti"
-        ]
-      },
-      {
-        "id": "uvod-u-modernu-fiziku-rac",
-        "name": "Uvod u modernu fiziku",
-        "cycle": "5",
-        "csvet": 1,
-        "suggestedGrade": "4",
-        "siu": [
-          "Uvod u modernu fiziku"
         ]
       },
       {
@@ -304,7 +273,7 @@ const PROGRAMS = {
         "name": "Uvod u mikroupravljače i razvojno okruženje",
         "cycle": "5",
         "csvet": 3,
-        "suggestedGrade": "4",
+        "suggestedGrade": "3",
         "siu": [
           "Uvod u mikroupravljače",
           "Razvojno okruženje za mikroupravljače"
@@ -315,7 +284,7 @@ const PROGRAMS = {
         "name": "Uvod u umjetnu inteligenciju i strojno učenje",
         "cycle": "5",
         "csvet": 4,
-        "suggestedGrade": "4",
+        "suggestedGrade": "3",
         "siu": [
           "Uvodni pojmovi umjetne inteligencije (UI)",
           "Pretraživanje prostora stanja",
@@ -328,9 +297,103 @@ const PROGRAMS = {
         "name": "Osnove objektno orijentiranog programiranja",
         "cycle": "5",
         "csvet": 3,
-        "suggestedGrade": "4",
+        "suggestedGrade": "3",
         "siu": [
           "Osnove objektno orijentiranog programiranja"
+        ]
+      },
+      {
+        "id": "osnove-interneta-stvari-iot",
+        "name": "Osnove interneta stvari (IoT)",
+        "cycle": "5",
+        "csvet": 5,
+        "suggestedGrade": "3",
+        "izborni": true,
+        "izborniGrupa": "Internet stvari (IoT)",
+        "siu": [
+          "Senzori i aktuatori"
+        ]
+      },
+      {
+        "id": "osnove-programiranja-ugradbenih-sustava",
+        "name": "Osnove programiranja ugradbenih sustava",
+        "cycle": "5",
+        "csvet": 3,
+        "suggestedGrade": "3",
+        "izborni": true,
+        "izborniGrupa": "Internet stvari (IoT)",
+        "siu": [
+          "Osnove programiranja ugradbenih sustava"
+        ]
+      },
+      {
+        "id": "osnove-izrade-i-programiranja-ugradbenih-sustava",
+        "name": "Osnove izrade i programiranja ugradbenih sustava",
+        "cycle": "5",
+        "csvet": 8,
+        "suggestedGrade": "3",
+        "izborni": true,
+        "izborniGrupa": "Ugradbeni sustavi",
+        "siu": [
+          "Senzori i aktuatori",
+          "Osnove izrade ugradbenih sustava",
+          "Osnove programiranja ugradbenih sustava"
+        ]
+      },
+      {
+        "id": "struktura-racunarstva-u-oblaku",
+        "name": "Struktura računarstva u oblaku",
+        "cycle": "5",
+        "csvet": 5,
+        "suggestedGrade": "3",
+        "izborni": true,
+        "izborniGrupa": "Računarstvo u oblaku",
+        "siu": [
+          "Osnove računarstva u oblaku",
+          "Servisni modeli računarstva u oblaku"
+        ]
+      },
+      {
+        "id": "virtualizacijske-tehnologije-za-implementaciju-racunarstva-u-oblaku",
+        "name": "Virtualizacijske tehnologije za implementaciju računarstva u oblaku",
+        "cycle": "5",
+        "csvet": 3,
+        "suggestedGrade": "3",
+        "izborni": true,
+        "izborniGrupa": "Računarstvo u oblaku",
+        "siu": [
+          "Virtualizacijske tehnologije za implementaciju računarstva u oblaku"
+        ]
+      },
+      {
+        "id": "osnove-optike-rac",
+        "name": "Osnove optike",
+        "cycle": "5",
+        "csvet": 2,
+        "suggestedGrade": "4",
+        "siu": [
+          "Geometrijska optika",
+          "Valna optika"
+        ]
+      },
+      {
+        "id": "mjerljiva-svojstva-zvuka-i-svjetlosti-rac",
+        "name": "Mjerljiva svojstva zvuka i svjetlosti",
+        "cycle": "5",
+        "csvet": 1,
+        "suggestedGrade": "4",
+        "siu": [
+          "Mjerljiva svojstva zvuka i svjetlosti"
+        ]
+      },
+      {
+        "id": "uvod-u-modernu-fiziku-rac",
+        "name": "Uvod u modernu fiziku",
+        "cycle": "5",
+        "csvet": 1,
+        "suggestedGrade": "4",
+        "siu": [
+          "Uvod u modernu fiziku"
         ]
       },
       {
@@ -368,6 +431,110 @@ const PROGRAMS = {
           "Izrada projektnog zadatka iz računarstva",
           "Osiguranje kvalitete projektnog zadatka iz računarstva"
         ]
+      },
+      {
+        "id": "web-programiranje-za-iot",
+        "name": "Web programiranje za IoT",
+        "cycle": "5",
+        "csvet": 9,
+        "suggestedGrade": "4",
+        "izborni": true,
+        "izborniGrupa": "Internet stvari (IoT)",
+        "siu": [
+          "Objektno relacijsko mapiranje",
+          "Osnove izrade web API-ja",
+          "Pristup bazi podataka iz web API-ja"
+        ]
+      },
+      {
+        "id": "korisnicka-sucelja-i-komunikacijski-protokoli-iot-sustava",
+        "name": "Korisnička sučelja i komunikacijski protokoli IoT sustava",
+        "cycle": "5",
+        "csvet": 4,
+        "suggestedGrade": "4",
+        "izborni": true,
+        "izborniGrupa": "Internet stvari (IoT) / Ugradbeni sustavi",
+        "siu": [
+          "Korisnička sučelja IoT sustava",
+          "Komunikacijski protokoli IoT sustava"
+        ]
+      },
+      {
+        "id": "mikroupravljaci-i-programabilni-logicki-upravljaci",
+        "name": "Mikroupravljači i programabilni logički upravljači",
+        "cycle": "5",
+        "csvet": 4,
+        "suggestedGrade": "4",
+        "izborni": true,
+        "izborniGrupa": "Ugradbeni sustavi",
+        "siu": [
+          "Mikroupravljači",
+          "Programirljivi logički upravljači"
+        ]
+      },
+      {
+        "id": "sigurnost-i-primjena-ugradbenih-sustava",
+        "name": "Sigurnost i primjena ugradbenih sustava",
+        "cycle": "5",
+        "csvet": 5,
+        "suggestedGrade": "4",
+        "izborni": true,
+        "izborniGrupa": "Ugradbeni sustavi",
+        "siu": [
+          "Sigurnost ugradbenih sustava",
+          "Primjena ugradbenih sustava"
+        ]
+      },
+      {
+        "id": "pohranjivanje-podataka-i-posluzitelji-u-oblaku",
+        "name": "Pohranjivanje podataka i poslužitelji u oblaku",
+        "cycle": "5",
+        "csvet": 5,
+        "suggestedGrade": "4",
+        "izborni": true,
+        "izborniGrupa": "Računarstvo u oblaku",
+        "siu": [
+          "Pohranjivanje podataka u oblaku",
+          "Poslužitelji u oblaku"
+        ]
+      },
+      {
+        "id": "privatnost-podataka-i-sigurnost-racunarstva-u-oblaku",
+        "name": "Privatnost podataka i sigurnost računarstva u oblaku",
+        "cycle": "5",
+        "csvet": 4,
+        "suggestedGrade": "4",
+        "izborni": true,
+        "izborniGrupa": "Računarstvo u oblaku",
+        "siu": [
+          "Regulatorni okviri računarstva u oblaku",
+          "Sigurnost računarstva u oblaku"
+        ]
+      },
+      {
+        "id": "skaliranje-i-umrezavanje-u-oblaku",
+        "name": "Skaliranje i umrežavanje u oblaku",
+        "cycle": "5",
+        "csvet": 2,
+        "suggestedGrade": "4",
+        "izborni": true,
+        "izborniGrupa": "Računarstvo u oblaku",
+        "siu": [
+          "Skaliranje u oblaku",
+          "Umrežavanje u oblaku"
+        ]
+      },
+      {
+        "id": "servisi-i-usluge-racunarstva-u-oblaku",
+        "name": "Servisi i usluge računarstva u oblaku",
+        "cycle": "5",
+        "csvet": 2,
+        "suggestedGrade": "4",
+        "izborni": true,
+        "izborniGrupa": "Računarstvo u oblaku",
+        "siu": [
+          "Servisi i usluge računarstva u oblaku"
+        ]
       }
     ]
   },
@@ -403,7 +570,7 @@ const PROGRAMS = {
       },
       {
         "id": "obrada-slapanje-i-spajanje-materijala",
-        "name": "Obrada, slapanje i spajanje materijala",
+        "name": "Obrada, sklapanje i spajanje materijala",
         "cycle": "4",
         "csvet": 6,
         "suggestedGrade": "1",
@@ -523,8 +690,8 @@ const PROGRAMS = {
         "id": "programiranje-i-mikroupravljaci",
         "name": "Programiranje i mikroupravljači",
         "cycle": "5",
-        "csvet": 4,
-        "suggestedGrade": "3",
+        "csvet": 6,
+        "suggestedGrade": "2",
         "siu": [
           "Osnove programiranja",
           "Uvod u mikroupravljače",
@@ -535,11 +702,22 @@ const PROGRAMS = {
         "id": "elektricne-instalacije-i-elektricni-strojevi-i-ureaji",
         "name": "Električne instalacije i električni strojevi i uređaji",
         "cycle": "5",
-        "csvet": 4,
-        "suggestedGrade": "3",
+        "csvet": 7,
+        "suggestedGrade": "2",
         "siu": [
           "Osnove električnih instalacija",
           "Električni strojevi i uređaji"
+        ]
+      },
+      {
+        "id": "osnove-termodinamike",
+        "name": "Osnove termodinamike",
+        "cycle": "5",
+        "csvet": 2,
+        "suggestedGrade": "2",
+        "siu": [
+          "Termičke pojave i idealni plin",
+          "Termodinamički sustavi i procesi"
         ]
       },
       {
@@ -547,7 +725,7 @@ const PROGRAMS = {
         "name": "Pneumatika i hidraulika",
         "cycle": "5",
         "csvet": 6,
-        "suggestedGrade": "2",
+        "suggestedGrade": "3",
         "siu": [
           "Pneumatski sustavi",
           "Uvod u elektropneumatske sustave",
@@ -560,7 +738,7 @@ const PROGRAMS = {
         "name": "Elektronika u mehatroničkim sustavima",
         "cycle": "5",
         "csvet": 2,
-        "suggestedGrade": "2",
+        "suggestedGrade": "3",
         "siu": [
           "Elektronika u mehatroničkim sustavima"
         ]
@@ -620,11 +798,109 @@ const PROGRAMS = {
         ]
       },
       {
+        "id": "covjek-i-zdravlje",
+        "name": "Čovjek i zdravlje",
+        "cycle": "5",
+        "csvet": 4,
+        "suggestedGrade": "3",
+        "siu": [
+          "Održavanje homeostaze čovjeka",
+          "Narušavanje homeostaze čovjeka",
+          "Životni ciklus čovjeka",
+          "Spolno zdravlje"
+        ]
+      },
+      {
+        "id": "mehanika-fluida",
+        "name": "Mehanika fluida",
+        "cycle": "5",
+        "csvet": 1,
+        "suggestedGrade": "3",
+        "siu": [
+          "Mehanika fluida"
+        ]
+      },
+      {
+        "id": "osnove-harmonijskih-titraja-i-valova",
+        "name": "Osnove harmonijskih titraja i valova",
+        "cycle": "5",
+        "csvet": 2,
+        "suggestedGrade": "3",
+        "siu": [
+          "Mehaničko titranje i valovi",
+          "Elektromagnetsko titranje i valovi"
+        ]
+      },
+      {
+        "id": "obnovljivi-izvori-energije-toplinska-energija",
+        "name": "Obnovljivi izvori energije - toplinska energija",
+        "cycle": "5",
+        "csvet": 4,
+        "suggestedGrade": "3",
+        "izborni": true,
+        "izborniGrupa": "Izborni moduli 3. razreda",
+        "siu": [
+          "Obnovljivi izvori energije",
+          "Biomasa",
+          "Geotermalna energija i dizalice topline",
+          "Toplovodni sustavi"
+        ]
+      },
+      {
+        "id": "obrada-pomocu-cnc-strojeva",
+        "name": "Obrada pomoću CNC strojeva",
+        "cycle": "5",
+        "csvet": 4,
+        "suggestedGrade": "3",
+        "izborni": true,
+        "izborniGrupa": "Izborni moduli 3. razreda",
+        "siu": [
+          "Obrada pomoću CNC strojeva"
+        ]
+      },
+      {
+        "id": "slozene-mehatronicke-konstrukcije",
+        "name": "Složene mehatroničke konstrukcije",
+        "cycle": "5",
+        "csvet": 4,
+        "suggestedGrade": "3",
+        "izborni": true,
+        "izborniGrupa": "Izborni moduli 3. razreda",
+        "siu": [
+          "Složene mehatroničke konstrukcije"
+        ]
+      },
+      {
+        "id": "slozene-strukture-regulacije",
+        "name": "Složene strukture regulacije",
+        "cycle": "5",
+        "csvet": 4,
+        "suggestedGrade": "3",
+        "izborni": true,
+        "izborniGrupa": "Izborni moduli 3. razreda",
+        "siu": [
+          "Složene strukture regulacije"
+        ]
+      },
+      {
+        "id": "frekvencijski-pretvaraci-i-nove-generacije-mikroupravljaca",
+        "name": "Frekvencijski pretvarači i nove generacije mikroupravljača",
+        "cycle": "5",
+        "csvet": 4,
+        "suggestedGrade": "3",
+        "izborni": true,
+        "izborniGrupa": "Izborni moduli 3. razreda",
+        "siu": [
+          "Frekvencijski pretvarači",
+          "Nove generacije mikroupravljača"
+        ]
+      },
+      {
         "id": "primjena-hidraulike-i-pneumatike-u-mehatronickim-sustavima",
         "name": "Primjena hidraulike i pneumatike u mehatroničkim sustavima",
         "cycle": "5",
         "csvet": 2,
-        "suggestedGrade": "3",
+        "suggestedGrade": "4",
         "siu": [
           "Pneumatsko i elektropneumatsko upravljanje",
           "Primjena hidraulike u mehatroničkim sustavima"
@@ -635,7 +911,7 @@ const PROGRAMS = {
         "name": "Upravljanje i održavanje mehatroničkih sustava",
         "cycle": "5",
         "csvet": 5,
-        "suggestedGrade": "3",
+        "suggestedGrade": "4",
         "siu": [
           "Dokumentacija o održavanju mehatroničkih sustava",
           "Nadzor, optimizacija i održavanje mehatroničkih sustava",
@@ -674,6 +950,48 @@ const PROGRAMS = {
         ]
       },
       {
+        "id": "osnove-optike",
+        "name": "Osnove optike",
+        "cycle": "5",
+        "csvet": 2,
+        "suggestedGrade": "4",
+        "siu": [
+          "Geometrijska optika",
+          "Valna optika"
+        ]
+      },
+      {
+        "id": "mjerljiva-svojstva-zvuka-i-svjetlosti",
+        "name": "Mjerljiva svojstva zvuka i svjetlosti",
+        "cycle": "5",
+        "csvet": 1,
+        "suggestedGrade": "4",
+        "siu": [
+          "Mjerljiva svojstva zvuka i svjetlosti"
+        ]
+      },
+      {
+        "id": "uvod-u-modernu-fiziku",
+        "name": "Uvod u modernu fiziku",
+        "cycle": "5",
+        "csvet": 1,
+        "suggestedGrade": "4",
+        "siu": [
+          "Uvod u modernu fiziku"
+        ]
+      },
+      {
+        "id": "poduzetnistvo-i-marketing",
+        "name": "Poduzetništvo i marketing",
+        "cycle": "5",
+        "csvet": 5,
+        "suggestedGrade": "4",
+        "siu": [
+          "Poduzetništvo i financijska pismenost",
+          "Primjena marketinga u malom poduzetništvu"
+        ]
+      },
+      {
         "id": "industrija-4-0",
         "name": "Industrija 4.0",
         "cycle": "5",
@@ -684,6 +1002,102 @@ const PROGRAMS = {
           "Registriranje i korištenje digitalnih podataka sustava",
           "Podatci pametnog održavanja sustava i njihova primjena",
           "Sigurnosni protokoli u radu sa strojevima i njihovo parametriranje"
+        ],
+        "izborni": true,
+        "izborniGrupa": "Izborni moduli 4. razreda"
+      },
+      {
+        "id": "umjetna-inteligencija-i-strojno-ucenje",
+        "name": "Umjetna inteligencija i strojno učenje",
+        "cycle": "5",
+        "csvet": 4,
+        "suggestedGrade": "4",
+        "izborni": true,
+        "izborniGrupa": "Izborni moduli 4. razreda",
+        "siu": [
+          "Uvodni pojmovi umjetne inteligencije (UI)",
+          "Pretraživanje prostora stanja",
+          "Uvod u strojno učenje",
+          "Osnove umjetnih neuronskih mreža"
+        ]
+      },
+      {
+        "id": "bespilotni-sustavi-letjelica",
+        "name": "Bespilotni sustavi letjelica",
+        "cycle": "5",
+        "csvet": 5,
+        "suggestedGrade": "4",
+        "izborni": true,
+        "izborniGrupa": "Izborni moduli 4. razreda",
+        "siu": [
+          "Pravna legislativa bespilotnih sustava",
+          "Kartografija, meteorologija i senzorika",
+          "Konstrukcija i održavanje bespilotnih letjelica"
+        ]
+      },
+      {
+        "id": "rov-sustavi",
+        "name": "ROV sustavi",
+        "cycle": "5",
+        "csvet": 4,
+        "suggestedGrade": "4",
+        "izborni": true,
+        "izborniGrupa": "Izborni moduli 4. razreda",
+        "siu": [
+          "ROV sustavi - podvodni mobilni roboti"
+        ]
+      },
+      {
+        "id": "programabilni-uredaji-u-mehatronici-plc-i-hmi",
+        "name": "Programabilni uređaji u mehatronici (PLC i HMI)",
+        "cycle": "5",
+        "csvet": 4,
+        "suggestedGrade": "4",
+        "izborni": true,
+        "izborniGrupa": "Izborni moduli 4. razreda",
+        "siu": [
+          "Programiranje PLC-ova u Codesysu",
+          "Dizajniranje HMI-a"
+        ]
+      },
+      {
+        "id": "obnovljivi-izvori-energije-elektricna-energija-i-vodik",
+        "name": "Obnovljivi izvori energije - električna energija i vodik",
+        "cycle": "5",
+        "csvet": 4,
+        "suggestedGrade": "4",
+        "izborni": true,
+        "izborniGrupa": "Izborni moduli 4. razreda",
+        "siu": [
+          "Male hidroelektrane",
+          "Vjetroelektrane",
+          "Fotonaponski sustavi",
+          "Vodik"
+        ]
+      },
+      {
+        "id": "vizijski-sustavi-i-virtualna-i-prosirena-stvarnost",
+        "name": "Vizijski sustavi i virtualna i proširena stvarnost",
+        "cycle": "5",
+        "csvet": 4,
+        "suggestedGrade": "4",
+        "izborni": true,
+        "izborniGrupa": "Izborni moduli 4. razreda",
+        "siu": [
+          "Vizijski sustavi",
+          "Virtualna i proširena stvarnost"
+        ]
+      },
+      {
+        "id": "mikro-i-nano-mehatronika",
+        "name": "Mikro i nano mehatronika",
+        "cycle": "5",
+        "csvet": 4,
+        "suggestedGrade": "4",
+        "izborni": true,
+        "izborniGrupa": "Izborni moduli 4. razreda",
+        "siu": [
+          "Mikro i nano mehatronika"
         ]
       }
     ]
@@ -1094,7 +1508,7 @@ const PROGRAMS = {
         "id": "tehnoloski-procesi-na-klasicnim-strojevima",
         "name": "Tehnološki procesi na klasičnim strojevima",
         "cycle": "5",
-        "csvet": 4,
+        "csvet": 3,
         "suggestedGrade": "2",
         "siu": [
           "Konvencionalni alatni strojevi",
@@ -1147,7 +1561,7 @@ const PROGRAMS = {
         "name": "Skeniranje i ispis 3D modela",
         "cycle": "5",
         "csvet": 7,
-        "suggestedGrade": "2",
+        "suggestedGrade": "3",
         "siu": [
           "3D skeniranje korištenjem 3D skenera",
           "Ispis 3D modela",
@@ -1159,7 +1573,7 @@ const PROGRAMS = {
         "name": "Izrada 3D modela",
         "cycle": "5",
         "csvet": 5,
-        "suggestedGrade": "2",
+        "suggestedGrade": "3",
         "siu": [
           "Pripremanje radnog mjesta u području 3D tehnologija",
           "Praktična izrada 3D modela"
@@ -1170,7 +1584,7 @@ const PROGRAMS = {
         "name": "Dizajn proizvoda pomoću računala",
         "cycle": "5",
         "csvet": 5,
-        "suggestedGrade": "2",
+        "suggestedGrade": "3",
         "siu": [
           "3D modeliranje pomoću CAD programa",
           "Povezivanje sastavnih sekvenci u gotov 3D proizvod"
@@ -1201,10 +1615,23 @@ const PROGRAMS = {
         "id": "cnc-strojevi",
         "name": "CNC strojevi",
         "cycle": "5",
-        "csvet": 4,
+        "csvet": 3,
         "suggestedGrade": "3",
         "siu": [
           "Numerički upravljani strojevi"
+        ]
+      },
+      {
+        "id": "covjek-i-zdravlje-3d",
+        "name": "Čovjek i zdravlje",
+        "cycle": "5",
+        "csvet": 4,
+        "suggestedGrade": "3",
+        "siu": [
+          "Održavanje homeostaze čovjeka",
+          "Narušavanje homeostaze čovjeka",
+          "Životni ciklus čovjeka",
+          "Spolno zdravlje"
         ]
       },
       {
@@ -1212,7 +1639,7 @@ const PROGRAMS = {
         "name": "Povratno inženjerstvo",
         "cycle": "5",
         "csvet": 4,
-        "suggestedGrade": "3",
+        "suggestedGrade": "4",
         "siu": [
           "Izrada prototipa povratnim inženjerstvom"
         ]
@@ -1222,7 +1649,7 @@ const PROGRAMS = {
         "name": "Proširena stvarnost",
         "cycle": "5",
         "csvet": 4,
-        "suggestedGrade": "3",
+        "suggestedGrade": "4",
         "siu": [
           "Vizualizacija u realnom vremenu"
         ]
@@ -1232,7 +1659,7 @@ const PROGRAMS = {
         "name": "CAD/CAM glodanje",
         "cycle": "5",
         "csvet": 3,
-        "suggestedGrade": "3",
+        "suggestedGrade": "4",
         "siu": [
           "Glodanje CAD/CAM tehnologijom"
         ]
@@ -1242,7 +1669,7 @@ const PROGRAMS = {
         "name": "Nekonvencionalni postupci obrade",
         "cycle": "5",
         "csvet": 4,
-        "suggestedGrade": "3",
+        "suggestedGrade": "4",
         "siu": [
           "Vrste nekonvencionalnih postupaka obrade",
           "Povezanost nekonvencionalnih postupaka obrade i CAD CAM tehnologije"
@@ -1253,7 +1680,7 @@ const PROGRAMS = {
         "name": "Ekonomski čimbenici u 3D tehnologijama",
         "cycle": "5",
         "csvet": 5,
-        "suggestedGrade": "3",
+        "suggestedGrade": "4",
         "siu": [
           "Poduzetništvo i marketing u 3D tehnologijama",
           "Primjena IKT-a za marketing u 3D tehnologijama"
@@ -1277,19 +1704,6 @@ const PROGRAMS = {
         "suggestedGrade": "4",
         "siu": [
           "Povratno inženjerstvo u pripremi i proizvodnji složenih modela"
-        ]
-      },
-      {
-        "id": "covjek-i-zdravlje-3d",
-        "name": "Čovjek i zdravlje",
-        "cycle": "5",
-        "csvet": 4,
-        "suggestedGrade": "4",
-        "siu": [
-          "Održavanje homeostaze čovjeka",
-          "Narušavanje homeostaze čovjeka",
-          "Životni ciklus čovjeka",
-          "Spolno zdravlje"
         ]
       },
       {
@@ -1928,7 +2342,7 @@ function renderCurriculum() {
           <article class="curriculum-card compact-card">
             <h4>${escapeHtml(module.name)}</h4>
             <div class="meta-line">
-              <span class="badge">${selectedGrade}. razred</span><span class="badge">Ciklus ${module.cycle}</span><span class="badge">${module.csvet} CSVET</span>
+              <span class="badge">${selectedGrade}. razred</span><span class="badge">Ciklus ${module.cycle}</span><span class="badge">${module.csvet} CSVET</span>${module.izborni ? `<span class="badge" title="${escapeHtml(module.izborniGrupa || '')}">Izborni${module.izborniGrupa ? ' · ' + escapeHtml(module.izborniGrupa) : ''}</span>` : ''}
             </div>
             <div class="siu-section-title">Skupovi ishoda učenja i nastavne cjeline</div>
             <ul class="siu-tree">${module.siu.map(siu => {
